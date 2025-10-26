@@ -116,3 +116,6 @@ advance(it, choice - 1);
 cout << it->get_name() << " (" << it->get_age() << ", " << it->get_color() << ") removed from the trip.\n";
 trip.erase(it);
 }
+
+// the functions used previously for <list> work here for <set>
+// except for push_back which got switched to insert
