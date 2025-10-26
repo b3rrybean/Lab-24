@@ -1,16 +1,16 @@
 #include <iostream>
 #include <fstream>
 #include <iomanip>
-#include <list>
+#include <set>
 #include "Goat.h"
 using namespace std;
 
 const int SZ_NAMES = 200, SZ_COLORS = 25, MAX_AGE = 20;
 
-int select_goat(list<Goat> trip);
-void delete_goat(list<Goat> &trip);
-void add_goat(list<Goat> &trip, string [], string []);
-void display_trip(list<Goat> trip);
+int select_goat(set<Goat> trip);
+void delete_goat(set<Goat> &trip);
+void add_goat(set<Goat> &trip, string [], string []);
+void display_trip(set<Goat> trip);
 int main_menu();
 
 int main() {
@@ -29,7 +29,7 @@ int main() {
     while (fin1 >> colors[i++]);
     fin1.close();
 
-    list<Goat> trip;
+    set<Goat> trip;
     int choice;
     do {
         choice = main_menu();
@@ -63,18 +63,18 @@ int main_menu() {
     return choice;
 }
 
-void add_goat(list<Goat> &trip, string names[], string colors[]) {
+void add_goat(set<Goat> &trip, string names[], string colors[]) {
     int randName = rand() % SZ_NAMES;
     int randColor = rand() % SZ_COLORS;
     int randAge = rand() % (MAX_AGE + 1);
 
     Goat g(names[randName], randAge, colors[randColor]);
-    trip.push_back(g);
+    trip.insert(g);
 
     cout << g.get_name() << " (" << g.get_age() << ", " << g.get_color() << ") added to the trip!\n";
 }
 
-void display_trip(list<Goat> trip) {
+void display_trip(set<Goat> trip) {
 if (trip.empty()) {
         cout << "No goats in the trip yet.\n";
         return;
@@ -88,7 +88,7 @@ if (trip.empty()) {
     }
 }
 
-int select_goat(list<Goat> trip) {
+int select_goat(set<Goat> trip) {
 if (trip.empty()) {
         cout << "No goats to delete.\n";
         return -1;
@@ -107,7 +107,7 @@ if (trip.empty()) {
 
 }
 
-void delete_goat(list<Goat> &trip) {
+void delete_goat(set<Goat> &trip) {
 int choice = select_goat(trip);
 if (choice == -1) return;
 
